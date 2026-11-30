@@ -1,16 +1,47 @@
-## Hi there 👋
+<div align="center">
 
-<!--
-**emotions-technologies/emotions-technologies** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<img src="assets/emotions-logo.png" width="96" alt="Emotions Technologies">
 
-Here are some ideas to get you started:
+# Emotions Technologies
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+**Делаем умные приложения для iPhone, Android и веба.**
+
+</div>
+
+---
+
+## 🎬 Emotions AI Editor
+
+Автоматический монтаж коротких видео прямо с iPhone. Загрузите фото и видео, напишите пару предложений — через несколько минут получите готовый ролик **до 60 секунд** для Reels, Shorts и VK Клипов.
+
+<p>
+<img src="assets/demo-9x16.gif" height="320" alt="Пример ролика 9:16">
+&nbsp;
+<img src="assets/demo-1x1.gif" height="240" alt="Пример ролика 1:1">
+</p>
+
+- 🎙 Озвучка текста естественным голосом
+- ✂️ Автоматически убирает паузы и выбирает лучшие моменты
+- 🖼 Сам подбирает кадры под смысл текста
+- 💬 Живые анимированные субтитры
+- 🎵 Музыка в ритм монтажа и выравнивание громкости
+- 📱 Форматы 9:16, 1:1 и 16:9; видео HDR с iPhone
+- 🔒 Свой движок и свои серверы в России, без передачи видео сторонним сервисам
+
+**Скоро открытый доступ.**
+
+---
+
+## 🕌 HIJRA
+
+Исламское приложение для iOS, Android и веба: Коран (все 114 сур с переводом, транслитерацией, тафсиром и чтением), время намаза и азан, кибла, азкары и дуа, 99 имён Аллаха, важные даты, виджеты, работа без интернета.
+
+👉 [hijra-ummah.com](https://hijra-ummah.com)
+
+---
+
+<div align="center">
+
+*Emotions Technologies — technology with meaning.*
+
+</div>
