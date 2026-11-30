@@ -36,8 +36,6 @@
 
 Исламское приложение для iOS, Android и веба: Коран (все 114 сур с переводом, транслитерацией, тафсиром и чтением), мусхаф, время намаза и азан, кибла, азкары, дуа и тасбих, 99 имён Аллаха, важные даты, виджеты, работа без интернета.
 
-**36 дней от идеи до App Store:** первый прототип — 14 октября 2026, Google Play — ноябрь 2026, App Store — 19 ноября 2026.
-
 <p>
 <a href="https://apps.apple.com/app/hijra/id6834555182"><img src="https://img.shields.io/badge/App_Store-Скачать-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Скачать в App Store"></a>
 &nbsp;
