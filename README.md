@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="assets/emotions-logo.png" width="96" alt="Emotions Technologies">
-
-# Emotions Technologies
+<img src="assets/emotions-banner.jpg" width="100%" alt="Emotions Technologies — Founded by Kuchiev. Turn moments into emotions.">
 
 **Делаем умные приложения для iPhone, Android и веба.**
 
