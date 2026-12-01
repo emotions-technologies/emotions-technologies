@@ -1,0 +1,374 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emotions">
+<meta name="theme-color" content="#04030b"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png"><link rel="icon" href="/static/icons/favicon-32.png">
+<title>Emotions Technologies</title>
+<style>
+:root{color-scheme:dark;--bg:#04030b;--panel:#14141d;--panel2:#1d1e29;--line:#2c2d3a;--text:#f6f5fa;--muted:#9b9aab;--accent:#b49aff;--accent2:#7b5cff;--ok:#7ee0a8;--bad:#ff8f8f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;overflow-x:hidden;max-width:100vw}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+main{max-width:560px;margin:auto;padding:14px 16px calc(96px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:10px;padding:6px 0 14px}header img{width:34px;height:34px;border-radius:9px}
+header b{font-size:19px;letter-spacing:.02em}header small{display:block;color:var(--muted);font-size:12px}
+h2{font-size:22px;margin:6px 0 12px}h3{font-size:16px;margin:0 0 10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}
+.step{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#151020;font-weight:800;font-size:13px;align-items:center;justify-content:center;margin-right:8px}
+textarea,input[type=text],select{width:100%;max-width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:13px;font:inherit;font-size:16px}
+textarea{min-height:120px;resize:vertical}
+select{-webkit-appearance:none;appearance:none;padding-right:36px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+select option{background:#1d1e29;color:#f6f5fa}
+.btn{display:block;width:100%;padding:16px;border:0;border-radius:16px;background:var(--accent);color:#151020;font:inherit;font-weight:750;font-size:17px;text-align:center;text-decoration:none}
+.btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.small{padding:11px;font-size:15px;border-radius:12px}
+.btn:disabled{opacity:.45}.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:10px 14px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--text);font:inherit;font-size:15px}
+.chip.on{background:var(--accent);color:#151020;border-color:var(--accent);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.thumb{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--panel2)}
+.thumb img{width:100%;height:100%;object-fit:cover}.thumb .x{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:15px}
+.thumb .badge{position:absolute;left:4px;bottom:4px;font-size:11px;background:#000a;padding:2px 6px;border-radius:6px}
+.thumb .bar{position:absolute;left:0;bottom:0;height:4px;background:var(--accent)}
+label.line{display:flex;justify-content:space-between;align-items:center;margin:12px 0 6px;color:var(--muted);font-size:14px}
+input[type=range]{width:100%;accent-color:var(--accent)}input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
+.toggle{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+details summary{cursor:pointer;color:var(--accent);padding:6px 0;list-style:none}details summary::-webkit-details-marker{display:none}
+.note{color:var(--muted);font-size:13px;line-height:1.45}.warn{color:#ffd08a;font-size:13px;line-height:1.45}.err{color:var(--bad)}
+video{width:100%;max-height:70vh;border-radius:16px;background:#000;display:block}
+progress{width:100%;height:10px;accent-color:var(--accent)}
+.card{display:flex;gap:12px;align-items:center;padding:10px;border-radius:16px;background:var(--panel);border:1px solid var(--line);margin:10px 0;color:inherit;text-decoration:none}
+.card img,.card .ph{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--panel2);flex:none}
+.card div{min-width:0;flex:1}.card b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0b0b12ee;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+nav a{flex:1;text-align:center;color:var(--muted);text-decoration:none;font-size:12px;padding:6px}nav a.on{color:var(--accent)}nav a span{display:block;font-size:22px}
+.scene{background:var(--panel2);border-radius:14px;padding:12px;margin:10px 0}.scene .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px}
+.scene .head button{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:6px 10px;font-size:15px}
+.mediapick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.mediapick button{width:52px;height:52px;padding:0;border-radius:10px;border:2px solid transparent;overflow:hidden;background:var(--panel)}
+.mediapick button.on{border-color:var(--accent)}.mediapick img{width:100%;height:100%;object-fit:cover}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border-radius:18px;background:var(--panel);border:1px solid var(--line);color:var(--text);font:inherit;text-align:left}
+.mode span{font-size:28px}.mode b{font-size:15px}.mode small{color:var(--muted);font-size:12px}
+.mode.on{border-color:var(--accent);background:#221c3a;box-shadow:0 0 0 1px var(--accent) inset}
+.tpls{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}.tpls::-webkit-scrollbar{display:none}
+.tpl{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:96px;padding:12px 6px;border-radius:16px;background:var(--panel);border:1px solid var(--line);color:var(--text);font:inherit;font-size:12px;text-align:center}
+.tpl span{font-size:26px}.tpl.on{border-color:var(--accent);background:#221c3a}
+.tplinfo img{width:100%;border-radius:12px;margin-top:6px;display:block}
+.hidden{display:none!important}.center{text-align:center}.stage{font-size:15px;margin:8px 0}
+</style></head><body>
+<main id="view"></main>
+<nav><a href="#/new" id="nav-new"><span>＋</span>Создать</a><a href="#/projects" id="nav-projects"><span>▦</span>Проекты</a></nav>
+<input type="file" id="picker" accept="image/*,video/*" multiple class="hidden">
+<input type="file" id="musicpicker" accept="audio/*,.mp3,.m4a,.wav" class="hidden">
+<input type="file" id="refpicker" accept="video/*" class="hidden">
+<input type="file" id="bgpicker" accept="image/*" class="hidden">
+<input type="file" id="aipicker" class="hidden">
+<script>
+const $=s=>document.querySelector(s), V=$('#view');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let CAPS=null, DRAFT=load('emotionsDraft')||blank(), timer=null;
+function blank(){return {title:'',prompt:'',aspect:'9:16',duration:30,style:'expert',voice:'dmitri',captions:'kinetic',music:'auto',transitions:'auto',language:'ru',generation:'local',denoise:true,remove_pauses:true,face:true,media:[],music_media:null,reference:null,background:'off',bg_media:null,ai:blankAi(),items:{}}}
+function blankAi(){return {frames:false,bg_prompt:'',edit:'',face:null,face2:null,character:null,avatar:null,voice_sample:null,lipsync:false,consent:false,max_usd:5}}
+function falKey(){try{return localStorage.getItem('emotionsFalKey')||''}catch(e){return ''}}
+function keyHdr(){const k=falKey();return k?{'X-Fal-Key':k}:{}}
+function load(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function persist(){try{localStorage.setItem('emotionsDraft',JSON.stringify(DRAFT))}catch(e){}}
+async function api(url,opt={}){const r=await fetch(url,{credentials:'same-origin',...opt,headers:{...(opt.body&&!(opt.body instanceof FormData)?{'Content-Type':'application/json'}:{}),...(opt.headers||{})}});
+  if(r.status===401){location.href='/';throw Error('Требуется вход')} let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok)throw Error(j&&typeof j.detail==='string'?j.detail:'Ошибка сервера '+r.status);return j}
+function header(sub){return `<header><img src="/static/icons/icon-192.png" alt=""><div><b>Emotions Technologies</b><small>${esc(sub||'AI Video Studio · до 60 секунд')}</small></div></header>`}
+function setNav(n){for(const a of ['new','projects'])$('#nav-'+a).classList.toggle('on',a===n)}
+
+// ---------------- create ----------------
+const MODES=[
+ {id:'subs',ic:'💬',t:'Субтитры и монтаж',s:'бесплатно',what:'Ваше видео с речью → уберу паузы, добавлю субтитры по словам и музыку.'},
+ {id:'face',ic:'🎭',t:'Заменить лицо',s:'≈ $0.05',what:'Ваше видео + фото лица → в ролике это лицо, ваши движения и голос.'},
+ {id:'person',ic:'🧍',t:'Заменить человека',s:'≈ $0.17/сек',what:'Ваше видео + фото человека или персонажа → он повторяет ваши движения и мимику.'},
+ {id:'photo',ic:'🗣',t:'Оживить фото',s:'≈ $0.08/сек',what:'Одно фото + текст → человек на фото говорит этот текст.'},
+ {id:'edit',ic:'✨',t:'Изменить по описанию',s:'≈ $0.15/сек',what:'Ваше видео + описание → ИИ меняет фон, одежду, стиль. До 15 сек.'},
+ {id:'text',ic:'📝',t:'Ролик из текста',s:'бесплатно',what:'Описание (и фото, если есть) → озвучка, кадры, субтитры, музыка.'}];
+const TEMPLATES=[
+ {ic:'🎬',t:'Я — звезда кино',mode:'face',style:'cinematic',img:'/static/examples/face.jpg',what:'Снимите себя и добавьте фото актёра — в ролике будет его лицо, а движения и голос ваши. Пример ниже сделан этой функцией.'},
+ {ic:'👥',t:'Двое в кадре',mode:'face',style:'pop',what:'В кадре двое — добавьте два фото лица: левому человеку первое, правому второе.'},
+ {ic:'🦸',t:'Персонаж за мной',mode:'person',style:'cinematic',what:'Фото героя или персонажа — он повторит все ваши движения и мимику (Kling 3.0).'},
+ {ic:'🏔',t:'Я в горах',mode:'edit',style:'travel',what:'ИИ перенесёт вас на фон гор, движения и речь сохранятся (Seedance 2.0).',edit:'Поставь меня на фон гор Дагестана на закате, мягкий тёплый свет'},
+ {ic:'🗣',t:'Говорящее фото',mode:'photo',style:'warm',what:'Одно фото заговорит вашим текстом.',p:'Ассаляму алейкум! Приглашаю вас к нам — запись открыта.'},
+ {ic:'🦷',t:'Реклама клиники',mode:'text',style:'expert',what:'Из описания и фото клиники — ролик с озвучкой, субтитрами и музыкой.',p:'Короткий ролик о нашей стоматологии: современное оборудование, бережное лечение без боли, запись онлайн.'},
+ {ic:'🎤',t:'Говорящая голова',mode:'subs',style:'expert',what:'Видео, где вы говорите в камеру → без пауз, субтитры по словам, музыка.'},
+ {ic:'✈️',t:'Тревел-рилс',mode:'text',style:'travel',what:'Фото и видео из поездки → динамичный рилс под музыку с подписями.',p:'Моё путешествие: горы, дорога, местная еда и закат.'}];
+const VIDEO_MODES=['subs','face','person','edit'];
+const BG_RE=/(на\s+фоне|фон(ом)?\s*[:\-—]?)\s+\S{3}/i;
+function modeOf(d){if(d.mode)return d.mode;const a=d.ai||{};return a.face?'face':a.character?'person':a.avatar?'photo':a.edit?'edit':'subs'}
+function setMode(m){const d=DRAFT,a=d.ai=Object.assign(blankAi(),d.ai||{});d.mode=m;
+  if(m!=='face'){a.face=null;a.face2=null}if(m!=='person')a.character=null;if(m!=='photo')a.avatar=null;if(m!=='edit')a.edit='';
+  if(!['subs','face','person'].includes(m))a.lipsync=false;a.frames=m==='text'&&!!(falKey()||(CAPS&&CAPS.ai&&CAPS.ai.owner_key));
+  if(VIDEO_MODES.includes(m))d.voice='original'
+  else if(['original','off'].includes(d.voice))d.voice='dmitri';
+  persist()}
+
+function renderNew(){
+  setNav('new'); const d=DRAFT, caps=CAPS||{styles:[],voices:[],providers:[]};d.ai=Object.assign(blankAi(),d.ai||{});
+  const neural=(caps.providers||[]).some(p=>p.available),mode=modeOf(d),M=MODES.find(x=>x.id===mode)||MODES[0],T=TEMPLATES[d.tpl];if(!d.mode)setMode(mode);
+  V.innerHTML=header()+`
+  <h2>Что сделаем?</h2>
+  <div class="modes">${MODES.map(x=>`<button class="mode ${x.id===mode?'on':''}" data-act="mode:${x.id}"><span>${x.ic}</span><b>${x.t}</b><small>${x.s}</small></button>`).join('')}</div>
+  <p class="note" style="margin:10px 4px 0">${M.what}</p>
+  <h3 style="margin:18px 4px 8px">Готовые шаблоны</h3>
+  <div class="tpls">${TEMPLATES.map((t,i)=>`<button class="tpl ${d.tpl===i?'on':''}" data-act="tpl:${i}"><span>${t.ic}</span>${t.t}</button>`).join('')}</div>
+  ${T?`<div class="panel tplinfo"><b>${T.ic} ${T.t}</b><p class="note">${T.what}</p>${T.img?`<img src="${T.img}" alt="Пример">`:''}</div>`:''}
+  <section class="panel ${mode==='photo'?'hidden':''}"><h3>${{subs:'Ваше видео, где вы говорите',face:'Видео с человеком',person:'Видео с вашими движениями',edit:'Ваше видео (до 15 сек)',text:'Фото и видео (необязательно)'}[mode]||'Материалы'}</h3>
+    <button class="btn ghost" id="add">＋ Выбрать из галереи</button>
+    <div class="grid" id="grid"></div>
+  </section>
+  <div id="aibox">${aiBox()}</div>
+  <details class="panel"><summary>⚙︎ Настройки: формат, стиль, музыка</summary>
+    <div class="chips" id="aspect" style="margin-top:10px">${['9:16','16:9','1:1'].map(a=>`<button class="chip ${d.aspect===a?'on':''}" data-v="${a}">${a==='9:16'?'9:16 Reels':a==='16:9'?'16:9 YouTube':'1:1 Квадрат'}</button>`).join('')}</div>
+    <label class="line">Длительность <b id="durv">${d.duration} сек</b></label>
+    <input type="range" id="duration" min="5" max="60" step="1" value="${d.duration}">
+    <label class="line">Стиль</label>
+    <div class="chips" id="style">${caps.styles.map(s=>`<button class="chip ${d.style===s.id?'on':''}" data-v="${s.id}">${esc(s.name)}</button>`).join('')}</div>
+    <label class="line">Стиль по образцу</label>
+    <div id="refbox">${refBox()}</div>
+    <label class="line">Фон за человеком в видео</label>
+    <select id="background">${(caps.backgrounds||[{id:'off',name:'Как есть'}]).map(b=>`<option value="${b.id}" ${d.background===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}</select>
+    <div id="bgbox">${bgBox()}</div>
+    <label class="line">Название</label><input type="text" id="title" maxlength="100" value="${esc(d.title)}" placeholder="Новый ролик">
+    <label class="line">Субтитры</label><select id="captions"><option value="kinetic">Анимированные по словам</option><option value="auto">Обычные</option><option value="off">Без субтитров</option></select>
+    <label class="line">Музыка</label><select id="music"><option value="auto">Авторская музыка Emotions (бесплатно)</option><option value="upload">Своя музыка…</option><option value="off">Без музыки</option></select>
+    <p class="note" id="musicname">${d.music_media&&d.items[d.music_media]?'Файл: '+esc(d.items[d.music_media].name):''}</p>
+    <label class="line">Переходы</label><select id="transitions"><option value="auto">Авто по стилю</option><option value="fade">Растворение</option><option value="slide">Сдвиг</option><option value="zoom">Зум</option><option value="wipe">Шторка</option><option value="circle">Круг</option><option value="cut">Без переходов</option></select>
+    <label class="line">Язык</label><select id="language"><option value="ru">Русский</option><option value="en">English</option><option value="ar">العربية</option><option value="auto">Определить</option></select>
+    <label class="line">Генерация видео</label><select id="generation"><option value="local">Движок Emotions (анимация фото и графика, бесплатно)</option><option value="provider" ${neural?'':'disabled'}>Нейросетевая генерация (платный API${neural?'':' — не подключён'})</option></select>
+    <div class="toggle"><span>Удалять паузы в речи</span><input type="checkbox" id="remove_pauses" ${d.remove_pauses?'checked':''}></div>
+    <div class="toggle"><span>Шумоподавление и улучшение звука</span><input type="checkbox" id="denoise" ${d.denoise?'checked':''}></div>
+    <div class="toggle"><span>Умное кадрирование по лицу</span><input type="checkbox" id="face" ${d.face?'checked':''}></div>
+  </details>
+  <button class="btn" id="go" style="margin-top:14px">Создать видео</button><p class="err center" id="msg"></p>`;
+  for(const id of ['captions','music','transitions','language','generation'])$('#'+id).value=d[id];
+  drawGrid();
+  $('#add').onclick=()=>$('#picker').click();
+  $('#title').oninput=e=>{d.title=e.target.value;persist()};
+  $('#duration').oninput=e=>{d.duration=+e.target.value;$('#durv').textContent=d.duration+' сек';persist();if(aiUsed())redrawAi()};
+  for(const g of ['aspect','style'])$('#'+g).onclick=e=>{const b=e.target.closest('button');if(!b)return;d[g]=b.dataset.v;persist();$('#'+g).querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b))};
+  for(const id of ['captions','transitions','language','generation'])$('#'+id).onchange=e=>{d[id]=e.target.value;persist()};
+  $('#music').onchange=e=>{d.music=e.target.value;persist();if(d.music==='upload')$('#musicpicker').click()};
+  for(const id of ['remove_pauses','denoise','face'])$('#'+id).onchange=e=>{d[id]=e.target.checked;persist()};
+  $('#go').onclick=create;
+  $('#aibox').oninput=$('#aibox').onchange=aiInput;
+  $('#background').onchange=e=>{d.background=e.target.value;persist();$('#bgbox').innerHTML=bgBox();if(d.background==='replace'&&!d.bg_media)$('#bgpicker').click()};
+  V.onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+    if(a.startsWith('mode:')){d.tpl=null;setMode(a.slice(5));renderNew();return}
+    if(a.startsWith('tpl:')){const i=+a.slice(4),t=TEMPLATES[i];setMode(t.mode);d.tpl=i;if(t.style)d.style=t.style;
+      if(t.p&&!d.prompt.trim())d.prompt=t.p;if(t.edit&&!d.ai.edit.trim())d.ai.edit=t.edit;persist();renderNew();$('.tplinfo')?.scrollIntoView({behavior:'smooth',block:'nearest'});return}
+    if(a.startsWith('voice:')){d.voice=a.slice(6);if(d.voice==='original'||d.voice==='off')d.ai.lipsync=false;persist();redrawAi();return}
+    if(a.startsWith('ai:')){const k=a.slice(3);if(DRAFT.ai[k]){DRAFT.ai[k]=null;persist();redrawAi()}else{AIPICK=k;const ip=$('#aipicker');ip.accept=k==='voice_sample'?'audio/*,video/*':'image/*';ip.click()}}
+    if(a==='aikey'){const k=prompt('Ключ fal.ai (fal.ai → Dashboard → API Keys). Хранится только на этом телефоне, оплата идёт с вашего счёта fal.ai. Пусто — удалить.',falKey());if(k!==null){try{k.trim()?localStorage.setItem('emotionsFalKey',k.trim()):localStorage.removeItem('emotionsFalKey')}catch(e){}redrawAi()}}
+    if(a==='ref')$('#refpicker').click();if(a==='bg')$('#bgpicker').click();
+    if(a==='unref'){d.reference=null;persist();$('#refbox').innerHTML=refBox()}
+    if(a==='unbg'){d.bg_media=null;d.background='off';persist();$('#background').value='off';$('#bgbox').innerHTML=bgBox()}};
+}
+function refBox(){const d=DRAFT,m=d.reference&&d.items[d.reference];
+  if(m&&m.uploading)return `<p class="note">Загрузка образца… ${Math.round(m.p*100)}%</p>`;
+  if(d.reference)return `<div class="row" style="align-items:center"><div class="thumb" style="width:72px;flex:none"><img src="/api/media/${d.reference}/thumb" alt=""><button class="x" data-act="unref">✕</button></div>
+    <p class="note" style="margin:0">Образец: ${esc(m?.name||'видео')}. Повторю темп монтажа, цвет, субтитры и музыку. Выбранный выше стиль не используется.</p></div>`;
+  return `<button class="btn ghost small" data-act="ref">＋ Видео-образец (рилс, который нравится)</button><p class="note">Сам ролик не копируется: берутся только темп, цвет, расположение субтитров и ритм музыки.</p>`}
+function bgBox(){const d=DRAFT;if(d.background==='off')return '<p class="note">Размытие, прожектор, замена фона или неоновый контур — для видео, где вы в кадре.</p>';
+  if(d.background!=='replace')return '';
+  const m=d.bg_media&&d.items[d.bg_media];
+  if(m&&m.uploading)return `<p class="note">Загрузка фото… ${Math.round(m.p*100)}%</p>`;
+  return d.bg_media?`<div class="row" style="align-items:center"><div class="thumb" style="width:72px;flex:none"><img src="/api/media/${d.bg_media}/thumb" alt=""><button class="x" data-act="unbg">✕</button></div><p class="note" style="margin:0">Новый фон</p></div>`
+    :`<button class="btn ghost small" data-act="bg">＋ Фото для нового фона</button>`}
+let AIPICK=null;
+function aiCost(){const d=DRAFT,a=d.ai,pr=(CAPS&&CAPS.ai&&CAPS.ai.prices)||{},s=d.duration,ch=(d.prompt||'').length;let t=0;
+  if((a.bg_prompt||BG_RE.test(d.prompt||''))&&!d.bg_media)t+=pr.background||0;if(d.voice==='clone'||a.lipsync||a.avatar)t+=(pr.clone_per_1k||0)*Math.max(1,ch)/1000;
+  if(a.lipsync)t+=Math.max(pr.lipsync_min||0,.005*s);if(a.face)t+=(pr.face_per_video||0)*(a.face2?2:1);if(a.character)t+=(pr.character_per_s||0)*Math.min(s,30);if(a.edit)t+=(pr.edit_per_s||0)*Math.min(s,15);if(a.avatar)t+=(pr.avatar_per_s||0)*s;if(a.frames&&!d.media.length)t+=(pr.frame||0)*Math.max(1,Math.ceil(s/4));return t}
+function aiUsed(){const d=DRAFT,a=d.ai;return !!((a.frames&&!d.media.length)||a.edit||a.bg_prompt||BG_RE.test(d.prompt||'')||a.face||a.character||a.avatar||a.lipsync||d.voice==='clone')}
+function needsConsent(){const d=DRAFT,a=d.ai;return !!(a.face||a.character||a.avatar||a.lipsync||d.voice==='clone')}
+function aiThumb(k,label,hint){const a=DRAFT.ai,m=a[k]&&DRAFT.items[a[k]];
+  if(m&&m.uploading)return `<p class="note">${label}: загрузка… ${Math.round(m.p*100)}%</p>`;
+  if(a[k])return `<div class="row" style="align-items:center;margin:8px 0"><div class="thumb" style="width:60px;flex:none">${k==='voice_sample'?'<div class="ph" style="display:flex;align-items:center;justify-content:center;height:100%">🎙</div>':`<img src="/api/media/${a[k]}/thumb" alt="">`}<button class="x" data-act="ai:${k}">✕</button></div><p class="note" style="margin:0">${label} ✓</p></div>`;
+  return `<button class="btn ghost small" style="margin:8px 0" data-act="ai:${k}">＋ ${label}</button><p class="note" style="margin:0 0 6px">${hint}</p>`}
+function aiBox(){const d=DRAFT;d.ai=Object.assign(blankAi(),d.ai||{});const a=d.ai,mode=modeOf(d),owner=CAPS&&CAPS.ai&&CAPS.ai.owner_key,key=falKey(),video=VIDEO_MODES.includes(mode);
+  const speak=!video||!['original','off'].includes(d.voice);let h='';
+  if(mode==='face')h+=`<section class="panel"><h3>Фото лица</h3>${aiThumb('face','Фото лица','чёткое лицо анфас — его поставлю в видео вместо вашего')}${a.face?aiThumb('face2','Второе лицо (если в кадре двое)','левому человеку — первое лицо, правому — второе'):''}</section>`;
+  if(mode==='person')h+=`<section class="panel"><h3>Кем заменить</h3>${aiThumb('character','Фото человека или персонажа','лучше в полный рост или по пояс, лицо хорошо видно. Повторит ваши движения (до 30 сек)')}</section>`;
+  if(mode==='photo')h+=`<section class="panel"><h3>Фото</h3>${aiThumb('avatar','Фото, которое заговорит','лицо анфас, хороший свет')}</section>`;
+  h+='<section class="panel">';
+  if(mode==='edit')h+=`<h3>Опишите, что изменить</h3><textarea id="ai_edit" maxlength="300" rows="3" placeholder="Например: поставь меня на фон гор Дагестана, вечер, мягкий свет">${esc(a.edit)}</textarea><p class="note">Фон, одежда, предметы, стиль — пишите своими словами. Движения и речь сохранятся.</p>`;
+  else if(speak)h+=`<h3>${mode==='text'?'Опишите ролик своими словами':'Текст, который прозвучит'}</h3><textarea id="prompt" placeholder="${mode==='text'?'О чём ролик, для кого, какое настроение. Например: ролик о нашей клинике — современное оборудование, бережное лечение, запись онлайн.':'Например: Ассаляму алейкум! Приглашаю вас к нам — запись открыта.'}">${esc(d.prompt)}</textarea>${mode==='text'?`<div class="toggle"><span>ИИ нарисует кадры к каждой сцене (≈ $0.01 за кадр)</span><input type="checkbox" id="ai_frames" ${a.frames?'checked':''}></div><p class="note">${a.frames?'Если добавите свои фото — возьму их, рисовать не буду.':'Без этого кадры — ваши фото или красивые надписи (бесплатно).'}</p>`:''}`;
+  else h+=`<h3>Фон по описанию <small class="note">· необязательно</small></h3><input type="text" id="ai_bg" maxlength="200" value="${esc(a.bg_prompt)}" placeholder="Например: горы Дагестана на закате"><p class="note">ИИ нарисует фон и поставит вас на него (≈ $0.01). Пусто — фон как есть.</p>`;
+  if(mode!=='edit'){const ready=['dmitri','irina'].includes(d.voice);
+    const opts=(video?[['original','🎙 Оригинал']]:[]).concat([['clone','👤 Мой голос'],[ready?d.voice:'dmitri','🤖 Готовый голос']]).concat(video?[['off','🔇 Без голоса']]:[]);
+    h+=`<h3 style="margin-top:16px">Голос</h3><div class="chips">${opts.map(([v,l])=>`<button class="chip ${(d.voice===v||(l.includes('Готовый')&&ready))?'on':''}" data-act="voice:${v}">${l}</button>`).join('')}</div>`;
+    if(ready)h+=`<div class="chips" style="margin-top:8px">${[['dmitri','Дмитрий'],['irina','Ирина']].map(([v,l])=>`<button class="chip ${d.voice===v?'on':''}" data-act="voice:${v}">${l}</button>`).join('')}</div>`;
+    if(d.voice==='clone')h+=aiThumb('voice_sample','Образец моего голоса','10–15 секунд вашей речи; если нет — возьму звук из вашего видео (≈ $0.03)');
+    if(d.voice==='original')h+='<p class="note">Голос и речь из вашего видео остаются как есть.</p>';
+    if(video&&speak&&mode!=='edit')h+=`<div class="toggle"><span>Губы говорят этот текст (≈ $0.20)</span><input type="checkbox" id="ai_lip" ${a.lipsync?'checked':''}></div><p class="note">Без этого текст прозвучит поверх видео.</p>`}
+  h+='</section>';
+  if(aiUsed()){const usd=aiCost();
+    h+=`<section class="panel"><h3>Оплата ИИ</h3>${needsConsent()?`<div class="toggle" style="border:0;padding-top:0"><span>У меня есть согласие людей, чьё лицо и голос используются</span><input type="checkbox" id="ai_ok" ${a.consent?'checked':''}></div>`:''}
+    <p class="note">Примерно: <b id="aiusd">$${usd.toFixed(2)}</b> (~${Math.ceil(usd*100)} ₽), с ${key?'вашего ключа fal.ai':owner?'счёта владельца':'ключа fal.ai'}. Лимит на ролик: <select id="ai_max" style="width:auto;padding:6px 30px 6px 10px">${[1,3,5,10,20].map(v=>`<option value="${v}" ${+a.max_usd===v?'selected':''}>$${v}</option>`).join('')}</select></p>
+    ${!key&&!owner?'<p class="warn">• Без ключа fal.ai ИИ не сработает — добавьте его кнопкой ниже.</p>':''}
+    <button class="btn ghost small" data-act="aikey">${key?'🔑 Ключ fal.ai добавлен — изменить':'🔑 Добавить ключ fal.ai'}</button></section>`}
+  return h}
+function redrawAi(){if($('#aibox'))$('#aibox').innerHTML=aiBox()}
+function aiInput(e){const d=DRAFT,a=d.ai,t=e.target;
+  if(t.id==='prompt')d.prompt=t.value;else if(t.id==='ai_bg')a.bg_prompt=t.value;else if(t.id==='ai_edit')a.edit=t.value;else if(t.id==='ai_lip')a.lipsync=t.checked;else if(t.id==='ai_frames')a.frames=t.checked;else if(t.id==='ai_ok')a.consent=t.checked;else if(t.id==='ai_max')a.max_usd=+t.value;else return;
+  persist();if(e.type==='change'&&t.type!=='textarea'&&t.type!=='text')redrawAi();else if($('#aiusd'))$('#aiusd').textContent='$'+aiCost().toFixed(2);else if(e.type==='change'&&aiUsed())redrawAi()}
+function drawGrid(){const g=$('#grid');if(!g)return;g.innerHTML=DRAFT.media.map(id=>{const m=DRAFT.items[id]||{};return `<div class="thumb">${m.uploading?'':`<img src="/api/media/${id}/thumb" alt="">`}
+  <span class="badge">${m.uploading?Math.round(m.p*100)+'%':m.kind==='video'?'▶ '+Math.round(m.duration||0)+'с':'фото'}</span>${m.uploading?`<span class="bar" style="width:${m.p*100}%"></span>`:''}<button class="x" data-id="${id}">✕</button></div>`}).join('');
+  g.onclick=e=>{const b=e.target.closest('.x');if(!b)return;DRAFT.media=DRAFT.media.filter(x=>x!==b.dataset.id);persist();drawGrid()}}
+function uploadFile(file,onp){return new Promise((res,rej)=>{const x=new XMLHttpRequest(),fd=new FormData();fd.append('file',file,file.name);
+  x.open('POST','/api/media');x.upload.onprogress=e=>e.lengthComputable&&onp(e.loaded/e.total);
+  x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(e){} x.status<300?res(j):rej(Error(j.detail||'Ошибка загрузки '+x.status))};
+  x.onerror=()=>rej(Error('Нет соединения'));x.send(fd)})}
+async function addSingle(file,field,box,render){const tmp='u'+Math.random().toString(36).slice(2);
+  DRAFT[field]=tmp;DRAFT.items[tmp]={uploading:true,p:0,name:file.name};const redraw=()=>{if($(box))$(box).innerHTML=render()};redraw();
+  try{const m=await uploadFile(file,p=>{if(DRAFT.items[tmp]){DRAFT.items[tmp].p=p;redraw()}});
+    if(DRAFT[field]===tmp){DRAFT[field]=m.id;DRAFT.items[m.id]={kind:m.kind,duration:m.duration,name:m.name}}}
+  catch(e){if(DRAFT[field]===tmp)DRAFT[field]=null;alert(file.name+': '+e.message)}
+  delete DRAFT.items[tmp];persist();redraw()}
+async function addFiles(files,music){
+  for(const f of files){const tmp='u'+Math.random().toString(36).slice(2);
+    if(!music){DRAFT.media.push(tmp);DRAFT.items[tmp]={uploading:true,p:0,name:f.name};drawGrid()}
+    let ok=false;
+    for(let attempt=0;attempt<3&&!ok;attempt++){try{
+      const m=await uploadFile(f,p=>{if(DRAFT.items[tmp]){DRAFT.items[tmp].p=p;drawGrid()}});
+      if(music){DRAFT.music_media=m.id;DRAFT.music='upload'}else{DRAFT.media[DRAFT.media.indexOf(tmp)]=m.id}
+      DRAFT.items[m.id]={kind:m.kind,duration:m.duration,name:m.name};ok=true}
+      catch(e){if(attempt===2||/Формат|больше|прочитать|открыть|длиться/.test(e.message)){alert(f.name+': '+e.message)}else await new Promise(r=>setTimeout(r,1500))}}
+    if(!ok&&!music)DRAFT.media=DRAFT.media.filter(x=>x!==tmp);
+    delete DRAFT.items[tmp];persist();drawGrid();
+    if(music&&$('#musicname'))$('#musicname').textContent=ok?'Файл: '+f.name:''}
+}
+$('#picker').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+$('#musicpicker').onchange=e=>{addFiles([...e.target.files],true);e.target.value=''};
+$('#refpicker').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)addSingle(f,'reference','#refbox',refBox)};
+$('#aipicker').onchange=async e=>{const f=e.target.files[0],k=AIPICK;e.target.value='';if(!f||!k)return;const tmp='u'+Math.random().toString(36).slice(2);
+  DRAFT.ai[k]=tmp;DRAFT.items[tmp]={uploading:true,p:0,name:f.name};redrawAi();
+  try{const m=await uploadFile(f,p=>{if(DRAFT.items[tmp]){DRAFT.items[tmp].p=p;redrawAi()}});if(DRAFT.ai[k]===tmp){DRAFT.ai[k]=m.id;DRAFT.items[m.id]={kind:m.kind,duration:m.duration,name:m.name}}}
+  catch(err){if(DRAFT.ai[k]===tmp)DRAFT.ai[k]=null;alert(f.name+': '+err.message)}delete DRAFT.items[tmp];persist();redrawAi()};
+$('#bgpicker').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)addSingle(f,'bg_media','#bgbox',bgBox)};
+async function create(){
+  const d=DRAFT,msg=$('#msg'),mode=modeOf(d);msg.textContent='';
+  d.ai=Object.assign(blankAi(),d.ai||{});const a=d.ai,hasVideo=d.media.some(id=>d.items[id]?.kind==='video');
+  const fail=t=>{msg.textContent=t;msg.scrollIntoView({behavior:'smooth',block:'center'})};
+  if([...d.media,d.reference,d.bg_media,...Object.values(a)].some(id=>typeof id==='string'&&d.items[id]?.uploading))return fail('Дождитесь окончания загрузки');
+  if(d.background==='replace'&&!d.bg_media)return fail('Добавьте фото для нового фона');
+  if(VIDEO_MODES.includes(mode)&&!hasVideo)return fail('Добавьте видео из галереи');
+  if(mode==='face'&&!a.face)return fail('Добавьте фото лица');
+  if(mode==='person'&&!a.character)return fail('Добавьте фото человека или персонажа');
+  if(mode==='photo'&&!a.avatar)return fail('Добавьте фото, которое заговорит');
+  if(mode==='edit'&&!a.edit.trim())return fail('Опишите, что изменить в видео');
+  if(mode==='text'&&!d.prompt.trim())return fail('Опишите ролик');
+  if((a.lipsync||a.avatar||(VIDEO_MODES.includes(mode)&&!['original','off'].includes(d.voice)))&&!d.prompt.trim())return fail('Напишите текст, который должен прозвучать');
+  if(aiUsed()&&!falKey()&&!(CAPS&&CAPS.ai&&CAPS.ai.owner_key))return fail('Добавьте ключ fal.ai — без него ИИ не сработает');
+  if(needsConsent()&&!a.consent)return fail('Отметьте согласие в блоке «Оплата ИИ»');
+  const spec={...d};delete spec.items;delete spec.mode;delete spec.tpl;if(mode==='photo')spec.media=[];
+  spec.title=d.title||firstWords(d.prompt||a.edit)||'Новый ролик';
+  $('#go').disabled=true;$('#go').textContent='Отправка…';
+  try{const r=await api('/api/projects',{method:'POST',body:JSON.stringify(spec),headers:keyHdr()});
+    const keep={...blank(),mode,aspect:d.aspect,style:d.style,voice:d.voice,duration:d.duration,background:d.background==='replace'?'off':d.background};DRAFT=keep;persist();location.hash='#/p/'+r.project}
+  catch(e){fail(e.message);$('#go').disabled=false;$('#go').textContent='Создать видео'}}
+function firstWords(t){return (t||'').trim().split(/\s+/).slice(0,5).join(' ').slice(0,60)}
+
+// ---------------- projects ----------------
+async function renderProjects(){
+  setNav('projects');V.innerHTML=header('Мои проекты')+'<h2>Проекты</h2><div id="list"><p class="note">Загрузка…</p></div>';
+  try{const list=await api('/api/projects');
+    $('#list').innerHTML=list.length?list.map(p=>`<a class="card" href="#/p/${p.id}">${p.cover?`<img src="${p.cover}" alt="">`:'<span class="ph"></span>'}
+      <div><b>${esc(p.title)}</b><span class="note">${statusText(p.job)} · ${esc(p.aspect||'')} · ${new Date(p.updated*1000).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></div></a>`).join(''):'<p class="note">Проектов пока нет. Создайте первый ролик.</p>';
+    if(list.some(p=>p.job&&['queued','processing'].includes(p.job.status)))schedule(renderProjects,4000)}
+  catch(e){$('#list').innerHTML=`<p class="err">${esc(e.message)}</p>`}}
+function statusText(j){if(!j)return 'Черновик';return {queued:'В очереди',processing:`Обработка ${Math.round((j.progress||0)*100)}%`,done:'Готово',error:'Ошибка',cancelled:'Отменено'}[j.status]||j.status}
+
+// ---------------- project ----------------
+let BLOB=null;
+async function renderProject(id){
+  setNav('projects');let p;
+  try{p=await api('/api/projects/'+id)}catch(e){V.innerHTML=header()+`<p class="err">${esc(e.message)}</p>`;return}
+  const j=p.job||{};const active=['queued','processing'].includes(j.status);
+  const last=p.versions[0];
+  V.innerHTML=header(p.title)+`<h2>${esc(p.title)}</h2>
+  ${active?`<div class="panel"><div class="stage">${esc(j.stage||'В очереди')}${j.queue_position>1?` · в очереди: ${j.queue_position}`:''}</div><progress value="${j.progress||0}" max="1"></progress>
+    <p class="note">Монтаж идёт на сервере. Можно закрыть приложение — результат появится здесь.</p><button class="btn ghost small" id="cancel">Отменить</button></div>`:''}
+  ${j.status==='error'?`<div class="panel"><p class="err">Не получилось: ${esc(j.error||'')}</p><button class="btn small" id="retry">Повторить</button></div>`:''}
+  ${last?`<div class="panel"><video id="player" src="${last.video}" poster="${last.cover}" controls playsinline preload="metadata"></video>
+    <p class="note">${last.seconds?last.seconds.toFixed(1)+' с · ':''}${last.width}×${last.height} · H.264 MP4${last.render_seconds?` · собрано за ${Math.round(last.render_seconds)} с`:''}</p>
+    ${kindsNote(last)}${p.spec.look&&!p.spec.style_ref?`<p class="note">Стиль по образцу: ${esc(last.look||'изучен')}</p><button class="btn ghost small" id="savestyle">★ Сохранить как мой стиль</button>`:''}${(last.warnings||[]).map(w=>`<p class="warn">• ${esc(w)}</p>`).join('')}
+    <div class="row" style="margin-top:10px"><button class="btn" id="save">Сохранить в Фото</button><a class="btn ghost" href="${last.video}?download=1" download>Скачать</a></div>
+    <p class="note" id="savemsg"></p></div>`:''}
+  <div class="row"><a class="btn ghost" href="#/p/${id}/edit">✎ Редактировать</a><button class="btn ghost" id="again">↻ Пересобрать</button></div>
+  ${p.versions.length>1?`<div class="panel"><h3>Версии</h3>${p.versions.map((v,i)=>`<a class="card" href="${v.video}" target="_blank"><img src="${v.cover}" alt=""><div><b>Версия ${p.versions.length-i}</b><span class="note">${v.seconds?.toFixed(1)} с · ${new Date(v.finished*1000).toLocaleString('ru-RU')}</span></div></a>`).join('')}</div>`:''}
+  <button class="btn ghost small" id="del" style="margin-top:18px;color:var(--bad)">Удалить проект</button>`;
+  if($('#cancel'))$('#cancel').onclick=async()=>{await api(`/api/jobs/${j.id}/cancel`,{method:'POST'});route()};
+  const rerender=async()=>{try{await api(`/api/projects/${id}/render`,{method:'POST',headers:keyHdr()});route()}catch(e){alert(e.message)}};
+  if($('#retry'))$('#retry').onclick=rerender;$('#again').onclick=rerender;
+  $('#del').onclick=async()=>{if(confirm('Удалить проект и все его версии?')){await api('/api/projects/'+id,{method:'DELETE'});location.hash='#/projects'}};
+  if($('#save'))$('#save').onclick=()=>saveVideo(last,p.title);
+  if($('#savestyle'))$('#savestyle').onclick=async()=>{const name=prompt('Название стиля','Мой стиль');if(!name)return;
+    try{const r=await api('/api/styles',{method:'POST',body:JSON.stringify({name,project:id})});CAPS=null;DRAFT.style=r.id;DRAFT.reference=null;persist();alert('Стиль «'+name+'» сохранён — он появился первым в списке стилей.')}catch(e){alert(e.message)}};
+  if(active)schedule(()=>renderProject(id),2500);
+}
+function kindsNote(v){const k=v.visual_kinds||[];const parts=[];if(k.includes('neural-video'))parts.push('нейросетевая генерация видео');if(k.includes('photo-motion'))parts.push('анимация фото (движок Emotions)');if(k.includes('graphic'))parts.push('графические сцены');if(k.includes('video'))parts.push('монтаж ваших видео');if(k.includes('shots'))parts.push('нарезка в темпе образца');
+  return parts.length?`<p class="note">Визуал: ${parts.join(', ')}</p>`:''}
+async function saveVideo(v,title){
+  const btn=$('#save'),msg=$('#savemsg');
+  if(BLOB&&BLOB.url===v.video&&navigator.canShare&&navigator.canShare({files:[BLOB.file]})){
+    try{await navigator.share({files:[BLOB.file],title});msg.textContent='В меню выберите «Сохранить видео».'}catch(e){if(e.name!=='AbortError')msg.textContent='Не удалось открыть меню: '+e.message}return}
+  btn.disabled=true;btn.textContent='Подготовка…';
+  try{const r=await fetch(v.video,{credentials:'same-origin'});const b=await r.blob();
+    const file=new File([b],(title||'Emotions').replace(/[^\wа-яё -]/gi,'').slice(0,40)+'.mp4',{type:'video/mp4'});BLOB={url:v.video,file};
+    if(navigator.canShare&&navigator.canShare({files:[file]})){btn.textContent='Нажмите ещё раз: Сохранить в Фото';msg.textContent='Видео готово к сохранению.'}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=file.name;a.click();btn.textContent='Скачано';msg.textContent='Файл сохранён в «Загрузки».'}}
+  catch(e){msg.textContent='Ошибка: '+e.message;btn.textContent='Сохранить в Фото'}finally{btn.disabled=false}}
+
+// ---------------- editor ----------------
+let EDIT=null;
+async function renderEdit(id){
+  setNav('projects');const p=await api('/api/projects/'+id);EDIT={id,spec:p.spec,media:p.media};
+  if(!EDIT.spec.scenes){const ga=['avatar','lipsync','character','edit'].some(k=>(EDIT.spec.ai||{})[k]);V.innerHTML=header()+`<p class="note">${ga?'В роликах с ИИ-видео сцены создаются заново при каждой сборке — нажмите «Пересобрать».':'Сцены появятся после первой сборки ролика.'}</p><a class="btn ghost" href="#/p/${id}">Назад</a>`;return}
+  drawEdit()}
+function drawEdit(){
+  const s=EDIT.spec,vis=EDIT.media.filter(m=>m.kind!=='audio'),total=s.scenes.reduce((a,x)=>a+x.duration,0);
+  V.innerHTML=header('Редактирование')+`<h2>Редактирование</h2>
+  <div class="panel"><label class="line">Название</label><input type="text" id="etitle" maxlength="100" value="${esc(s.title)}">
+    <label class="line">Стиль</label><select id="estyle">${s.reference?'<option value="" selected>По образцу</option>':''}${(CAPS?.styles||[]).map(x=>`<option value="${x.id}" ${!s.reference&&(s.style_ref||s.style)===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>
+    <label class="line">Фон за человеком</label><select id="ebg">${(CAPS?.backgrounds||[]).filter(b=>b.id!=='replace'||s.bg_media).map(b=>`<option value="${b.id}" ${(s.background||'off')===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}</select>
+    <label class="line">Субтитры</label><select id="ecaptions"><option value="kinetic">Анимированные</option><option value="auto">Обычные</option><option value="off">Без субтитров</option></select>
+    <p class="note">Сцен: ${s.scenes.length} · примерно ${total.toFixed(1)} с из 60. Текст озвучки пересинтезируется при сборке.</p></div>
+  ${s.scenes.map((sc,i)=>`<div class="scene" data-i="${i}"><div class="head"><b>Сцена ${i+1}</b><span>
+      <button data-a="up" ${i?'':'disabled'}>↑</button> <button data-a="down" ${i<s.scenes.length-1?'':'disabled'}>↓</button> <button data-a="del">✕</button></span></div>
+    <textarea data-f="text" rows="3" placeholder="Текст сцены">${esc(sc.audio==='source'&&sc.caption!=null?sc.caption:sc.text)}</textarea>
+    <div class="row" style="margin-top:8px"><label class="note">Длит., с<input type="text" inputmode="decimal" data-f="duration" value="${(+sc.duration).toFixed(1)}"></label>
+      <label class="note">Переход<select data-f="transition">${['auto','cut','fade','slide','zoom','wipe','circle'].map(t=>`<option ${sc.transition===t?'selected':''} value="${t}">${{auto:'Авто',cut:'Без',fade:'Растворение',slide:'Сдвиг',zoom:'Зум',wipe:'Шторка',circle:'Круг'}[t]}</option>`).join('')}</select></label></div>
+    ${sc.audio==='source'?'<p class="note">Звук: исходная речь из видео (текст — для субтитров)</p>':''}
+    ${vis.length?`<div class="mediapick">${vis.map(m=>`<button data-m="${m.id}" class="${sc.media===m.id?'on':''}"><img src="/api/media/${m.id}/thumb" alt=""></button>`).join('')}<button data-m="" class="${sc.media?'':'on'}" style="color:#fff;font-size:12px">Граф.</button></div>`:''}
+  </div>`).join('')}
+  <button class="btn ghost small" id="addscene">＋ Добавить сцену</button>
+  <div class="row" style="margin-top:14px"><a class="btn ghost" href="#/p/${EDIT.id}">Отмена</a><button class="btn" id="build">Собрать заново</button></div><p class="err center" id="emsg"></p>`;
+  $('#ecaptions').value=s.captions;
+  V.oninput=V.onchange=e=>{const box=e.target.closest('.scene'),f=e.target.dataset.f;
+    if(e.target.id==='etitle')s.title=e.target.value;if(e.target.id==='estyle'&&e.target.value){s.style=e.target.value;delete s.reference;delete s.look;delete s.style_ref}if(e.target.id==='ebg')s.background=e.target.value;if(e.target.id==='ecaptions')s.captions=e.target.value;
+    if(box&&f){const sc=s.scenes[+box.dataset.i];if(f==='duration'){const v=parseFloat(e.target.value.replace(',','.'));if(v>=.8&&v<=60)sc.duration=v}else sc[f]=e.target.value;
+      if(f==='text')sc.caption=sc.audio==='source'?sc.text:null}};
+  V.onclick=e=>{const b=e.target.closest('button');if(!b)return;const box=b.closest('.scene');
+    if(b.id==='addscene'){s.scenes.push({text:'',media:vis[0]?.id||null,start:0,duration:3,transition:'auto',audio:'auto',caption:null,visual:''});drawEdit();return}
+    if(b.id==='build'){build();return}
+    if(!box)return;const i=+box.dataset.i,arr=s.scenes;
+    if(b.dataset.a==='up'){[arr[i-1],arr[i]]=[arr[i],arr[i-1]];drawEdit()}else if(b.dataset.a==='down'){[arr[i+1],arr[i]]=[arr[i],arr[i+1]];drawEdit()}
+    else if(b.dataset.a==='del'){if(arr.length>1){arr.splice(i,1);drawEdit()}}
+    else if(b.dataset.m!==undefined){arr[i].media=b.dataset.m||null;drawEdit()}}}
+async function build(){const s=EDIT.spec;if(s.scenes.reduce((a,x)=>a+x.duration,0)>60){$('#emsg').textContent='Сумма сцен больше 60 секунд';return}
+  try{await api(`/api/projects/${EDIT.id}/render`,{method:'POST',body:JSON.stringify(s),headers:keyHdr()});location.hash='#/p/'+EDIT.id}catch(e){$('#emsg').textContent=e.message}}
+
+// ---------------- router ----------------
+function schedule(fn,ms){clearTimeout(timer);timer=setTimeout(()=>{if(document.visibilityState==='visible')fn();else schedule(fn,ms)},ms)}
+async function route(){clearTimeout(timer);V.oninput=V.onchange=V.onclick=null;const h=location.hash||'#/new';window.scrollTo(0,0);
+  if(!CAPS)try{CAPS=await api('/api/capabilities')}catch(e){}
+  let m;if((m=h.match(/^#\/p\/([\w]+)\/edit$/)))return renderEdit(m[1]);if((m=h.match(/^#\/p\/([\w]+)$/)))return renderProject(m[1]);
+  if(h==='#/projects')return renderProjects();renderNew()}
+window.addEventListener('hashchange',route);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&/#\/p\/\w+$|#\/projects/.test(location.hash))route()});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+route();
+</script></body></html>

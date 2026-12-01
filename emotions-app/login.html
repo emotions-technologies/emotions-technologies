@@ -1,0 +1,21 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emotions">
+<meta name="theme-color" content="#04030b"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png"><link rel="icon" href="/static/icons/favicon-32.png">
+<title>Emotions Technologies</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;background:#04030b;color:#f6f5fa;font:16px -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;overflow-x:hidden}
+main{max-width:420px;margin:auto;padding:calc(48px + env(safe-area-inset-top)) 24px 40px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+img{width:96px;height:96px;border-radius:22px;margin:0 auto 18px;display:block}
+h1{text-align:center;font-size:26px;margin:0}p{color:#9b9aab;text-align:center;margin:6px 0 28px}
+input,button{width:100%;font:inherit;font-size:17px;border-radius:14px;padding:16px}
+input{background:#1b1d26;border:1px solid #30323e;color:#fff;margin-bottom:12px}
+button{border:0;background:#b49aff;color:#151020;font-weight:700}.err{color:#ff8f8f;min-height:22px;text-align:center}
+</style></head><body><main>
+<img src="/static/icons/icon-192.png" alt="">
+<h1>Emotions Technologies</h1><p>Turn moments into emotions</p>
+<form method="post" action="/login"><input type="password" name="password" placeholder="Пароль владельца" autocomplete="current-password" required autofocus><button>Войти</button></form>
+<div class="err" id="e"></div>
+</main><script>if(location.search.includes('error'))document.getElementById('e').textContent='Неверный пароль';if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});</script></body></html>
